@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
     C_TYPE type;
 
     if (argc < 2) {
-        printf("Kullanim: %s <dosya_adi.vm>\n", argv[0]);
+        printf("Usage: %s <filename.vm>\n", argv[0]);
         return 1;
     }
 
@@ -26,7 +26,6 @@ int main(int argc, char *argv[]) {
     codewriter_init(asm_file);
     codewriter_setFileName(vm_file);
 
-    // DOĞRU DÖNGÜ: advance 0 dönerse (dosya bittiyse) döngü durur
     while (parser_advance()) {
         type = parser_commandType();
 
@@ -38,7 +37,7 @@ int main(int argc, char *argv[]) {
     }
 
     codewriter_close();
-    printf("Ceviri tamamlandi: %s\n", asm_file);
+    printf("Translation complete: %s\n", asm_file);
 
     return 0;
 }
